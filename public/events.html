@@ -42,7 +42,9 @@
   .more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
   .more-card{background:var(--white);border:1px solid var(--line);padding:36px 32px;display:flex;flex-direction:column;align-items:flex-start;}
   .more-card h3{font-size:18px;text-transform:uppercase;margin:10px 0 10px;}
-  .more-card p{font-size:14.5px;color:#5a4433;line-height:1.65;margin-bottom:22px;flex:1;}
+  .more-text{flex:1;margin-bottom:22px;}
+  .more-card p{font-size:14.5px;color:#5a4433;line-height:1.65;}
+  .make-item p + p,.know-item p + p,.process-step p + p,.more-card p + p{margin-top:10px;}
 
   .process{background:var(--cream);}
   .process-intro{text-align:center;max-width:640px;margin:0 auto 56px;}
@@ -94,7 +96,7 @@
     <div class="wrap">
       <div class="eyebrow" style="margin-bottom:12px;">Weddings · Birthdays · Bridal Showers · Private Events</div>
       <h1>Events</h1>
-      {{RAW_EVENTS_HERO}}
+      {{RAW_EVENTS_HERO_TEXT}}
     </div>
   </section>
 
@@ -160,28 +162,28 @@
     </div>
     <div class="make-grid">
       <div class="make-item">
-        <h3>Custom Cakes</h3>
-        <p>Single-tier, tiered, and sculpted cakes in buttercream, fondant, or rustic finishes. Wedding and tiered cakes are quoted per event.</p>
+        <h3>{{events_make_1_title}}</h3>
+        {{RAW_EVENTS_MAKE_1_TEXT}}
       </div>
       <div class="make-item">
-        <h3>Cupcakes</h3>
-        <p>Frosted and finished to match your colors or theme. An easy way to serve a large group alongside a smaller display cake.</p>
+        <h3>{{events_make_2_title}}</h3>
+        {{RAW_EVENTS_MAKE_2_TEXT}}
       </div>
       <div class="make-item">
-        <h3>Decorated Cookies</h3>
-        <p>Designed around the event theme. They work on a dessert table or as favors for guests to take home.</p>
+        <h3>{{events_make_3_title}}</h3>
+        {{RAW_EVENTS_MAKE_3_TEXT}}
       </div>
       <div class="make-item">
-        <h3>Macarons</h3>
-        <p>Made to order to match the rest of the spread, from showers to wedding dessert tables.</p>
+        <h3>{{events_make_4_title}}</h3>
+        {{RAW_EVENTS_MAKE_4_TEXT}}
       </div>
       <div class="make-item">
-        <h3>Dessert Tables</h3>
-        <p>A coordinated spread of cake, cupcakes, cookies, and macarons, designed together around one theme.</p>
+        <h3>{{events_make_5_title}}</h3>
+        {{RAW_EVENTS_MAKE_5_TEXT}}
       </div>
       <div class="make-item">
-        <h3>Smash Cakes</h3>
-        <p>A small cake made for a first birthday, designed to match the party's main cake or theme.</p>
+        <h3>{{events_make_6_title}}</h3>
+        {{RAW_EVENTS_MAKE_6_TEXT}}
       </div>
     </div>
   </section>
@@ -191,23 +193,23 @@
       <div class="process-intro">
         <div class="eyebrow" style="margin-bottom:14px;">How it works</div>
         <h2>How booking works</h2>
-        <p>Every booking begins with a conversation. Submit an inquiry, Becca follows up, and you work through the details together.</p>
+        {{RAW_EVENTS_PROCESS_INTRO}}
       </div>
       <div class="process-steps">
         <div class="process-step">
           <div class="step-num">01</div>
-          <h3>Submit an Inquiry</h3>
-          <p>Submit an inquiry with your event date, the type of occasion, and an estimated guest count. Becca follows up directly to talk through the details.</p>
+          <h3>{{events_step_1_title}}</h3>
+          {{RAW_EVENTS_STEP_1_TEXT}}
         </div>
         <div class="process-step">
           <div class="step-num">02</div>
-          <h3>Design Together</h3>
-          <p>Becca works through the design details with you: cake style, flavors, colors, and the full spread. Reference photos are welcome. If you have no direction yet, she will come prepared with options.</p>
+          <h3>{{events_step_2_title}}</h3>
+          {{RAW_EVENTS_STEP_2_TEXT}}
         </div>
         <div class="process-step">
           <div class="step-num">03</div>
-          <h3>Everything Made by Hand</h3>
-          <p>Everything is baked from scratch in Becca's Canton kitchen, with no premixes. A 50% deposit is required to reserve your date; it also covers the ingredients ordered for your event.</p>
+          <h3>{{events_step_3_title}}</h3>
+          {{RAW_EVENTS_STEP_3_TEXT}}
         </div>
       </div>
     </div>
@@ -223,20 +225,20 @@
     </div>
     <div class="know-grid">
       <div class="know-item">
-        <h3>Reserving Your Date</h3>
-        <p>A 50% deposit confirms your booking. The deposit is non-refundable because it covers the ingredients purchased for your order. The remaining balance is due at pickup or delivery. See the <a href="/policies">deposit &amp; cancellation policy</a> for details.</p>
+        <h3>{{events_know_1_title}}</h3>
+        {{RAW_EVENTS_KNOW_1_TEXT}}
       </div>
       <div class="know-item">
-        <h3>Pickup &amp; Delivery</h3>
-        <p>Orders are picked up at {{address}}. If you need delivery to your venue, include the location in your inquiry and Becca will confirm availability.</p>
+        <h3>{{events_know_2_title}}</h3>
+        {{RAW_EVENTS_KNOW_2_TEXT}}
       </div>
       <div class="know-item">
-        <h3>Allergies &amp; Dietary Needs</h3>
-        <p>Everything is made in a kitchen that also handles wheat, dairy, eggs, tree nuts, peanuts, and soy. List any allergies or dietary restrictions in your inquiry so Becca can tell you what will work.</p>
+        <h3>{{events_know_3_title}}</h3>
+        {{RAW_EVENTS_KNOW_3_TEXT}}
       </div>
       <div class="know-item">
-        <h3>What to Include</h3>
-        <p>Your event date, venue, guest count, and budget help Becca prepare an accurate quote. Reference photos are welcome. Mention them in your inquiry and send them by email.</p>
+        <h3>{{events_know_4_title}}</h3>
+        {{RAW_EVENTS_KNOW_4_TEXT}}
       </div>
     </div>
   </section>
@@ -252,14 +254,14 @@
       <div class="more-grid">
         <div class="more-card">
           <span class="eyebrow">Classes</span>
-          <h3>Private Classes</h3>
-          <p>Becca hosts private hands-on classes for groups. A class works well for a shower, a birthday, or a night in with friends.</p>
+          <h3>{{events_more_1_title}}</h3>
+          <div class="more-text">{{RAW_EVENTS_MORE_1_TEXT}}</div>
           <a href="/classes" class="pill pill-outline">See Classes</a>
         </div>
         <div class="more-card">
           <span class="eyebrow">Catering</span>
-          <h3>Event Catering</h3>
-          <p>For food beyond desserts, Becca also caters events. Tell her about the occasion and she will put together a menu.</p>
+          <h3>{{events_more_2_title}}</h3>
+          <div class="more-text">{{RAW_EVENTS_MORE_2_TEXT}}</div>
           <a href="/catering" class="pill pill-outline">See Catering</a>
         </div>
       </div>
@@ -268,8 +270,8 @@
 
   <div class="banner">
     <div>
-      <h2>Ready to book your event?</h2>
-      <p>Submit an inquiry with your date and event details. Becca will follow up with pricing and availability.</p>
+      <h2>{{events_banner_title}}</h2>
+      {{RAW_EVENTS_BANNER_TEXT}}
       <a href="/contact" class="pill" style="background:var(--tan);color:var(--cocoa);margin-top:24px;display:inline-flex;">Start an Event Inquiry</a>
     </div>
   </div>

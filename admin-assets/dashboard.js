@@ -432,7 +432,8 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to load');
       contentForm.querySelectorAll('[data-key]').forEach((input) => {
-        input.value = data.content[input.dataset.key] || '';
+        const key = input.dataset.key;
+        input.value = data.content[key] || (data.defaults && data.defaults[key]) || '';
       });
     } catch (err) {
       contentStatus.className = 'error';

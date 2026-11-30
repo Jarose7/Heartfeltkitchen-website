@@ -11,6 +11,7 @@ const buildAdminRouter = require("./admin");
 const { renderTemplate, getSiteContent, getMenuItems, menuItemCardHtml, textBlockToHtml, getHomepagePhotosCss } = require("./lib/render");
 const { sendInquiryToFlodesk, addNewsletterSubscriber } = require("./lib/flodesk");
 const { sendInquiryNotification } = require("./lib/email");
+const { ABOUT_DEFAULTS, EVENTS_DEFAULTS, POLICY_DEFAULTS } = require("./lib/content-defaults");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -50,27 +51,19 @@ const dynamicPages = {
   "/policies": "policies.html",
 };
 
-// Fallback copy for the About and Policies paragraphs that are now
-// editable from Site Content — this is exactly what each page already
-// said, so nothing changes visually until Jack actually edits a field.
-const ABOUT_FALLBACKS = {
-  about_hero_text: "Heartfelt Kitchen & Co. is a working bakery kitchen inside a historic home in Canton, Pennsylvania, run by Becca Horton.",
-  about_story_p1: "Becca has been baking for about 12 years, entirely self-taught. She started Heartfelt Kitchen & Co. in 2021 around five things: custom cakes, cupcakes, cookies, classes, and catering; the 5 C's.",
-  about_story_p2: "She also teaches culinary programs at the college level, and that experience carries straight into the kitchen. It's part of why there's a full class schedule running alongside the wedding cakes and catering orders.",
-  about_story_p3: "Selling baked goods was never really the point. Becca built Heartfelt Kitchen to be a place where people gather, celebrate, learn, and create around food.",
-  about_philosophy_text: "Every cake, cookie box, and hands-on class comes from the same idea: food is better shared. Whether it's a wedding cake, a Saturday baking class, or a full catering spread, the goal is the same — bring people into the kitchen, not just send them home with a box.",
-};
-const EVENTS_FALLBACKS = {
-  events_hero_text: "Becca designs custom cakes and dessert spreads around your event. This starts from the first consultation and carries through to the finished order.",
-  events_wedding_desc: "Becca designs and builds custom wedding cakes from scratch. She works in fondant, buttercream, and rustic styles. Reference photos are welcome but not required; she can work from whatever you bring to the consultation.",
-  events_birthday_desc: "Every order is custom and built around the occasion. Becca works in sculpted designs, fully themed cakes, and smash cakes for first birthdays. Sheet cakes are an option, though most clients choose something more tailored to the person.",
-  events_shower_desc: "A full dessert table adds visual focus to a party. Becca designs them around the event theme: matching cupcakes, macarons, decorated cookies, and a centerpiece cake. Everything is made from scratch.",
-  events_private_desc: "Becca is available for private chef engagements, including intimate dinners, weekend retreats, and travel bookings. She handles full menu planning and preparation. Inquire for availability and pricing.",
-};
-const POLICY_FALLBACKS = {
-  policy_deposit_text: "This policy applies to custom cakes, wedding cakes, and event orders booked directly with Becca.\n\n- A 50% deposit is required to book and confirm your order.\n- The remaining balance is due at pickup or delivery.\n- Your deposit is **non-refundable**, regardless of when you cancel — it covers ingredient costs secured for your order as soon as it's booked.",
-  policy_allergen_text: "Our products are made in a kitchen that also handles wheat, dairy, eggs, tree nuts, peanuts, and soy. While we take care in preparing every order, we cannot guarantee that any item is completely free of allergens due to shared equipment and the possibility of cross-contact.\n\nIf you have a food allergy or dietary restriction, please let us know before ordering so we can talk through what will and won't work for you.",
-};
+// Every events_* field: "_title" keys become escaped plain text ({{key}}),
+// the rest become formatted text blocks ({{RAW_KEY_IN_CAPS}}).
+function eventsTextExtras(content) {
+  const extras = {};
+  for (const [key, fallback] of Object.entries(EVENTS_DEFAULTS)) {
+    if (key.endsWith("_title")) {
+      extras[key] = content[key] || fallback;
+    } else {
+      extras[`RAW_${key.toUpperCase()}`] = textBlockToHtml(content[key], fallback);
+    }
+  }
+  return extras;
+}
 
 // Builds the extra {{RAW_...}} fragments a given route's template needs,
 // on top of the plain site_content fields every page already gets.
@@ -81,27 +74,23 @@ async function buildPageExtras(route, content, pool) {
   if (route === "/events") {
     return {
       RAW_EVENTS_PHOTOS_CSS: await getHomepagePhotosCss(pool, "/events"),
-      RAW_EVENTS_HERO: textBlockToHtml(content.events_hero_text, EVENTS_FALLBACKS.events_hero_text),
-      RAW_EVENTS_WEDDING_DESC: textBlockToHtml(content.events_wedding_desc, EVENTS_FALLBACKS.events_wedding_desc),
-      RAW_EVENTS_BIRTHDAY_DESC: textBlockToHtml(content.events_birthday_desc, EVENTS_FALLBACKS.events_birthday_desc),
-      RAW_EVENTS_SHOWER_DESC: textBlockToHtml(content.events_shower_desc, EVENTS_FALLBACKS.events_shower_desc),
-      RAW_EVENTS_PRIVATE_DESC: textBlockToHtml(content.events_private_desc, EVENTS_FALLBACKS.events_private_desc),
+      ...eventsTextExtras(content),
     };
   }
   if (route === "/about") {
     return {
-      RAW_ABOUT_HERO: textBlockToHtml(content.about_hero_text, ABOUT_FALLBACKS.about_hero_text),
-      RAW_ABOUT_STORY_P1: textBlockToHtml(content.about_story_p1, ABOUT_FALLBACKS.about_story_p1),
-      RAW_ABOUT_STORY_P2: textBlockToHtml(content.about_story_p2, ABOUT_FALLBACKS.about_story_p2),
-      RAW_ABOUT_STORY_P3: textBlockToHtml(content.about_story_p3, ABOUT_FALLBACKS.about_story_p3),
-      RAW_ABOUT_PHILOSOPHY: textBlockToHtml(content.about_philosophy_text, ABOUT_FALLBACKS.about_philosophy_text),
+      RAW_ABOUT_HERO: textBlockToHtml(content.about_hero_text, ABOUT_DEFAULTS.about_hero_text),
+      RAW_ABOUT_STORY_P1: textBlockToHtml(content.about_story_p1, ABOUT_DEFAULTS.about_story_p1),
+      RAW_ABOUT_STORY_P2: textBlockToHtml(content.about_story_p2, ABOUT_DEFAULTS.about_story_p2),
+      RAW_ABOUT_STORY_P3: textBlockToHtml(content.about_story_p3, ABOUT_DEFAULTS.about_story_p3),
+      RAW_ABOUT_PHILOSOPHY: textBlockToHtml(content.about_philosophy_text, ABOUT_DEFAULTS.about_philosophy_text),
       RAW_ABOUT_PHOTOS_CSS: await getHomepagePhotosCss(pool, "/about"),
     };
   }
   if (route === "/policies") {
     return {
-      RAW_POLICY_DEPOSIT: textBlockToHtml(content.policy_deposit_text, POLICY_FALLBACKS.policy_deposit_text),
-      RAW_POLICY_ALLERGEN: textBlockToHtml(content.policy_allergen_text, POLICY_FALLBACKS.policy_allergen_text),
+      RAW_POLICY_DEPOSIT: textBlockToHtml(content.policy_deposit_text, POLICY_DEFAULTS.policy_deposit_text),
+      RAW_POLICY_ALLERGEN: textBlockToHtml(content.policy_allergen_text, POLICY_DEFAULTS.policy_allergen_text),
     };
   }
   return {};

@@ -24,6 +24,7 @@ const pgSession = require("connect-pg-simple")(session);
 const bcrypt = require("bcryptjs");
 const multer = require("multer");
 const { HOMEPAGE_PHOTO_SLOTS, getHomepagePhotoOverrides, homepagePhotoUrl } = require("./lib/render");
+const { CONTENT_DEFAULTS } = require("./lib/content-defaults");
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -421,7 +422,7 @@ function buildAdminRouter(pool) {
       const result = await pool.query("SELECT key, value FROM site_content ORDER BY key");
       const content = {};
       result.rows.forEach((row) => { content[row.key] = row.value; });
-      res.json({ content });
+      res.json({ content, defaults: CONTENT_DEFAULTS });
     } catch (err) {
       console.error("Failed to load site content:", err);
       res.status(500).json({ error: "Failed to load site content." });
