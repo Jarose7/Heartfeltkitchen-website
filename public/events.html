@@ -24,6 +24,25 @@
   .event-type-body .eyebrow{margin-bottom:10px;display:block;}
   .event-type-body h3{font-size:20px;text-transform:uppercase;margin-bottom:10px;}
   .event-type-body p{font-size:14.5px;color:#5a4433;line-height:1.65;}
+  .event-type-link{display:inline-block;margin-top:18px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cocoa);border-bottom:1px solid var(--cocoa);padding-bottom:2px;}
+  .event-type-link:hover{color:#2a1a11;border-color:var(--tan);}
+
+  .make-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);}
+  .make-item{padding:30px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .make-item h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
+  .make-item p{font-size:14px;color:#6b5c4c;line-height:1.6;}
+
+  .know-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px;}
+  .know-item{border-top:2px solid var(--tan);padding-top:22px;}
+  .know-item h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
+  .know-item p{font-size:14.5px;color:#5a4433;line-height:1.65;}
+  .know-item a{text-decoration:underline;}
+
+  .more{background:var(--cream);border-top:1px solid var(--line);}
+  .more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .more-card{background:var(--white);border:1px solid var(--line);padding:36px 32px;display:flex;flex-direction:column;align-items:flex-start;}
+  .more-card h3{font-size:18px;text-transform:uppercase;margin:10px 0 10px;}
+  .more-card p{font-size:14.5px;color:#5a4433;line-height:1.65;margin-bottom:22px;flex:1;}
 
   .process{background:var(--cream);}
   .process-intro{text-align:center;max-width:640px;margin:0 auto 56px;}
@@ -38,6 +57,13 @@
   @media (max-width:900px){
     .event-types-grid{grid-template-columns:1fr;}
     .process-steps{grid-template-columns:1fr;}
+    .make-grid{grid-template-columns:repeat(2,1fr);}
+    .know-grid{grid-template-columns:1fr;gap:32px;}
+    .more-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .make-grid{grid-template-columns:1fr;}
+    .event-type-body,.more-card{padding:26px 22px;}
   }
 </style>
 </head>
@@ -82,49 +108,81 @@
     <div class="event-types-grid">
 
       <div class="event-type-card">
-        <div class="event-type-photo">
-          <span>[Photo pending: wedding cake]</span>
-        </div>
+        <div class="event-type-photo" role="img" aria-label="Custom buttercream cake"></div>
         <div class="event-type-body">
           <span class="eyebrow">Weddings</span>
           <h3>Wedding Cakes</h3>
           {{RAW_EVENTS_WEDDING_DESC}}
+          <a href="/contact?type=wedding" class="event-type-link">Inquire about a wedding cake</a>
         </div>
       </div>
 
       <div class="event-type-card">
-        <div class="event-type-photo">
-          <span>[Photo pending: birthday celebration]</span>
-        </div>
+        <div class="event-type-photo" role="img" aria-label="Custom celebration cake"></div>
         <div class="event-type-body">
           <span class="eyebrow">Celebrations</span>
           <h3>Birthdays &amp; Milestones</h3>
           {{RAW_EVENTS_BIRTHDAY_DESC}}
+          <a href="/contact?type=custom_cake" class="event-type-link">Inquire about a celebration cake</a>
         </div>
       </div>
 
       <div class="event-type-card">
-        <div class="event-type-photo">
-          <span>[Photo pending: dessert table setup]</span>
-        </div>
+        <div class="event-type-photo" role="img" aria-label="Cupcakes and cookies for a dessert table"></div>
         <div class="event-type-body">
           <span class="eyebrow">Gatherings</span>
           <h3>Bridal &amp; Baby Showers</h3>
           {{RAW_EVENTS_SHOWER_DESC}}
+          <a href="/contact?type=catering" class="event-type-link">Inquire about a dessert table</a>
         </div>
       </div>
 
       <div class="event-type-card">
-        <div class="event-type-photo">
-          <span>[Photo pending: private event setup]</span>
-        </div>
+        <div class="event-type-photo" role="img" aria-label="Event food spread"></div>
         <div class="event-type-body">
           <span class="eyebrow">Private Chef</span>
           <h3>Private &amp; Special Events</h3>
           {{RAW_EVENTS_PRIVATE_DESC}}
+          <a href="/contact?type=catering" class="event-type-link">Inquire about a private event</a>
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0;">
+    <div class="row-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">For Your Event</div>
+        <h2>What we make</h2>
+      </div>
+      <a href="/menu">Everyday sizes &amp; pricing</a>
+    </div>
+    <div class="make-grid">
+      <div class="make-item">
+        <h3>Custom Cakes</h3>
+        <p>Single-tier, tiered, and sculpted cakes in buttercream, fondant, or rustic finishes. Wedding and tiered cakes are quoted per event.</p>
+      </div>
+      <div class="make-item">
+        <h3>Cupcakes</h3>
+        <p>Frosted and finished to match your colors or theme. An easy way to serve a large group alongside a smaller display cake.</p>
+      </div>
+      <div class="make-item">
+        <h3>Decorated Cookies</h3>
+        <p>Designed around the event theme. They work on a dessert table or as favors for guests to take home.</p>
+      </div>
+      <div class="make-item">
+        <h3>Macarons</h3>
+        <p>Made to order to match the rest of the spread, from showers to wedding dessert tables.</p>
+      </div>
+      <div class="make-item">
+        <h3>Dessert Tables</h3>
+        <p>A coordinated spread of cake, cupcakes, cookies, and macarons, designed together around one theme.</p>
+      </div>
+      <div class="make-item">
+        <h3>Smash Cakes</h3>
+        <p>A small cake made for a first birthday, designed to match the party's main cake or theme.</p>
+      </div>
     </div>
   </section>
 
@@ -139,7 +197,7 @@
         <div class="process-step">
           <div class="step-num">01</div>
           <h3>Submit an Inquiry</h3>
-          <p>Submit an inquiry with your event date, the type of occasion, and an estimated guest count. Becca follows up within 48 hours.</p>
+          <p>Submit an inquiry with your event date, the type of occasion, and an estimated guest count. Becca follows up directly to talk through the details.</p>
         </div>
         <div class="process-step">
           <div class="step-num">02</div>
@@ -150,6 +208,59 @@
           <div class="step-num">03</div>
           <h3>Everything Made by Hand</h3>
           <p>Everything is baked from scratch in Becca's Canton kitchen, with no premixes. A 50% deposit is required to reserve your date; it also covers the ingredients ordered for your event.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="row-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Before You Book</div>
+        <h2>Good to know</h2>
+      </div>
+      <a href="/policies">Full policies</a>
+    </div>
+    <div class="know-grid">
+      <div class="know-item">
+        <h3>Reserving Your Date</h3>
+        <p>A 50% deposit confirms your booking. The deposit is non-refundable because it covers the ingredients purchased for your order. The remaining balance is due at pickup or delivery. See the <a href="/policies">deposit &amp; cancellation policy</a> for details.</p>
+      </div>
+      <div class="know-item">
+        <h3>Pickup &amp; Delivery</h3>
+        <p>Orders are picked up at {{address}}. If you need delivery to your venue, include the location in your inquiry and Becca will confirm availability.</p>
+      </div>
+      <div class="know-item">
+        <h3>Allergies &amp; Dietary Needs</h3>
+        <p>Everything is made in a kitchen that also handles wheat, dairy, eggs, tree nuts, peanuts, and soy. List any allergies or dietary restrictions in your inquiry so Becca can tell you what will work.</p>
+      </div>
+      <div class="know-item">
+        <h3>What to Include</h3>
+        <p>Your event date, venue, guest count, and budget help Becca prepare an accurate quote. Reference photos are welcome. Mention them in your inquiry and send them by email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <div class="row-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">More Ways to Celebrate</div>
+          <h2>Beyond the cake</h2>
+        </div>
+      </div>
+      <div class="more-grid">
+        <div class="more-card">
+          <span class="eyebrow">Classes</span>
+          <h3>Private Classes</h3>
+          <p>Becca hosts private hands-on classes for groups. A class works well for a shower, a birthday, or a night in with friends.</p>
+          <a href="/classes" class="pill pill-outline">See Classes</a>
+        </div>
+        <div class="more-card">
+          <span class="eyebrow">Catering</span>
+          <h3>Event Catering</h3>
+          <p>For food beyond desserts, Becca also caters events. Tell her about the occasion and she will put together a menu.</p>
+          <a href="/catering" class="pill pill-outline">See Catering</a>
         </div>
       </div>
     </div>

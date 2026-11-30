@@ -140,6 +140,12 @@
     const form = document.getElementById('inquiry-form');
     const statusBox = document.getElementById('form-status');
 
+    const presetType = new URLSearchParams(location.search).get('type');
+    const typeSelect = document.getElementById('inquiry_type');
+    if (presetType && [...typeSelect.options].some((o) => o.value === presetType)) {
+      typeSelect.value = presetType;
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       statusBox.className = '';
