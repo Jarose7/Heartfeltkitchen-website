@@ -11,7 +11,7 @@ const buildAdminRouter = require("./admin");
 const { renderTemplate, getSiteContent, getMenuItems, menuItemCardHtml, textBlockToHtml, getHomepagePhotosCss } = require("./lib/render");
 const { sendInquiryToFlodesk, addNewsletterSubscriber } = require("./lib/flodesk");
 const { sendInquiryNotification } = require("./lib/email");
-const { HOME_DEFAULTS, ABOUT_DEFAULTS, EVENTS_DEFAULTS, POLICY_DEFAULTS } = require("./lib/content-defaults");
+const { HOME_DEFAULTS, ABOUT_DEFAULTS, EVENTS_DEFAULTS, CATERING_DEFAULTS, POLICY_DEFAULTS } = require("./lib/content-defaults");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -57,13 +57,13 @@ const dynamicPages = {
   "/policies": "policies.html",
 };
 
-// Every field in a defaults object: "_title"/"_date"/"_eyebrow" keys become
+// Every field in a defaults object: "_title"/"_date"/"_eyebrow"/"_price" keys become
 // escaped plain text ({{key}}), the rest become formatted text blocks
 // ({{RAW_KEY_IN_CAPS}}).
 function textExtras(content, defaults) {
   const extras = {};
   for (const [key, fallback] of Object.entries(defaults)) {
-    if (/_(title|date|eyebrow)$/.test(key)) {
+    if (/_(title|date|eyebrow|price)$/.test(key)) {
       extras[key] = content[key] || fallback;
       // URL-safe copy for links such as /contact?interest=... (an "&" in a
       // title like "Cake & Cupcake Decorating" would otherwise split the query).
@@ -89,6 +89,9 @@ async function buildPageExtras(route, content, pool) {
       RAW_EVENTS_PHOTOS_CSS: await getHomepagePhotosCss(pool, "/private-events"),
       ...textExtras(content, EVENTS_DEFAULTS),
     };
+  }
+  if (route === "/catering") {
+    return textExtras(content, CATERING_DEFAULTS);
   }
   if (route === "/about") {
     return {

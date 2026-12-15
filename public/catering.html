@@ -6,7 +6,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Wedding dessert-table packages from Heartfelt Kitchen &amp; Co. in Canton, PA, with custom quotes for any guest count.">
 <link rel="stylesheet" href="/css/style.css">
+<style>
+  .pkg-intro{margin:-24px 0 32px;font-size:15px;color:#6b5c4c;}
+  .pkg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .pkg-card{border:1px solid var(--line);padding:30px 26px;display:flex;flex-direction:column;}
+  .pkg-card h3{font-size:20px;text-transform:uppercase;margin:6px 0 4px;}
+  .pkg-price{font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;color:var(--cocoa);margin-bottom:16px;}
+  .pkg-details{font-size:14.5px;color:#5a4433;margin-bottom:24px;}
+  .pkg-details ul{list-style:none;}
+  .pkg-details li{padding:8px 0;border-top:1px solid var(--line);}
+  .pkg-details li:last-child{border-bottom:1px solid var(--line);}
+  .pkg-card .pill{margin-top:auto;justify-content:center;}
+  .pkg-notes{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px;margin-top:56px;}
+  .pkg-note{border-top:2px solid var(--tan);padding-top:22px;}
+  .pkg-note h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
+  .pkg-note p{font-size:14.5px;color:#5a4433;line-height:1.65;}
+  .pkg-note p + p{margin-top:10px;}
+  @media (max-width:1000px){.pkg-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:900px){.pkg-notes{grid-template-columns:1fr;gap:32px;}}
+  @media (max-width:560px){.pkg-grid{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
 
@@ -44,18 +65,70 @@
 
   <section class="page-hero">
     <div class="wrap">
-      <div class="eyebrow" style="margin-bottom:12px;">Dessert Tables · Full Catering</div>
+      <div class="eyebrow" style="margin-bottom:12px;">Weddings · Dessert Tables</div>
       <h1>Catering</h1>
-      <p>Sweets service for events, from dessert tables to full catering with a custom cake as the centerpiece. This page is still being built out. For now, submit an inquiry and Becca will follow up directly.</p>
+      {{RAW_CATERING_HERO_TEXT}}
     </div>
   </section>
 
   <section class="wrap">
-    <div class="menu-note">
-      <p><strong>Page coming soon.</strong> Catering packages, dessert table examples, and pricing guidance will go here. In the meantime, tell us about your event and Becca will reach out with next steps.</p>
+    <div class="row-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Weddings</div>
+        <h2>Dessert table packages</h2>
+      </div>
     </div>
-    <a href="/contact" class="pill pill-solid">Start a Catering Inquiry</a>
+    <div class="pkg-intro">{{RAW_CATERING_PKG_INTRO}}</div>
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <span class="eyebrow">Package 1</span>
+        <h3>{{catering_pkg_1_title}}</h3>
+        <div class="pkg-price">{{catering_pkg_1_price}}</div>
+        <div class="pkg-details">{{RAW_CATERING_PKG_1_TEXT}}</div>
+        <a href="/contact?type=wedding&amp;interest={{catering_pkg_1_title_url}}%20wedding%20package" class="pill pill-outline">Inquire</a>
+      </div>
+      <div class="pkg-card">
+        <span class="eyebrow">Package 2</span>
+        <h3>{{catering_pkg_2_title}}</h3>
+        <div class="pkg-price">{{catering_pkg_2_price}}</div>
+        <div class="pkg-details">{{RAW_CATERING_PKG_2_TEXT}}</div>
+        <a href="/contact?type=wedding&amp;interest={{catering_pkg_2_title_url}}%20wedding%20package" class="pill pill-outline">Inquire</a>
+      </div>
+      <div class="pkg-card">
+        <span class="eyebrow">Package 3</span>
+        <h3>{{catering_pkg_3_title}}</h3>
+        <div class="pkg-price">{{catering_pkg_3_price}}</div>
+        <div class="pkg-details">{{RAW_CATERING_PKG_3_TEXT}}</div>
+        <a href="/contact?type=wedding&amp;interest={{catering_pkg_3_title_url}}%20wedding%20package" class="pill pill-outline">Inquire</a>
+      </div>
+      <div class="pkg-card">
+        <span class="eyebrow">Package 4</span>
+        <h3>{{catering_pkg_4_title}}</h3>
+        <div class="pkg-price">{{catering_pkg_4_price}}</div>
+        <div class="pkg-details">{{RAW_CATERING_PKG_4_TEXT}}</div>
+        <a href="/contact?type=wedding&amp;interest={{catering_pkg_4_title_url}}%20wedding%20package" class="pill pill-outline">Inquire</a>
+      </div>
+    </div>
+
+    <div class="pkg-notes">
+      <div class="pkg-note">
+        <h3>Your Desserts</h3>
+        {{RAW_CATERING_CHOICES_TEXT}}
+      </div>
+      <div class="pkg-note">
+        <h3>Quoted Separately</h3>
+        {{RAW_CATERING_EXTRAS_TEXT}}
+      </div>
+    </div>
   </section>
+
+  <div class="banner">
+    <div>
+      <h2>Need a custom quote?</h2>
+      {{RAW_CATERING_CUSTOM_TEXT}}
+      <a href="/contact?type=wedding&amp;interest=Custom%20wedding%20dessert%20quote" class="pill" style="background:var(--tan);color:var(--cocoa);margin-top:24px;display:inline-flex;">Request a Custom Quote</a>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap">

@@ -157,12 +157,12 @@
       typeSelect.value = presetType;
     }
 
-    // Private Events tiles link here with ?interest=<class name>, so the
-    // inquiry already says which class the visitor picked.
+    // Private Events tiles and Catering packages link here with
+    // ?interest=<name>, so the inquiry already says what the visitor picked.
     const presetInterest = new URLSearchParams(location.search).get('interest');
     const productsField = document.getElementById('products_requested');
     if (presetInterest && !productsField.value) {
-      productsField.value = 'Private event: ' + presetInterest.slice(0, 80);
+      productsField.value = 'Interested in: ' + presetInterest.slice(0, 80);
     }
 
     form.addEventListener('submit', async (e) => {
