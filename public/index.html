@@ -26,18 +26,29 @@
       <img src="/images/logo-dark.png" alt="Heartfelt Kitchen & Co. logo">
       <div class="wordmark">Heartfelt Kitchen &amp; Co.</div>
     </a>
-    <nav>
+    <nav aria-label="Main">
       <ul>
         <li><a href="/menu">Menu</a></li>
-        <li><a href="/events">Events</a></li>
+        <li><a href="/private-events">Private Events</a></li>
         <li><a href="/catering">Catering</a></li>
-        <li><a href="/classes">Classes</a></li>
+        <li><a href="/calendar">Calendar</a></li>
         <li><a href="/about">About</a></li>
       </ul>
     </nav>
     <div class="header-right">
       <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+      <a href="/menu">Menu</a>
+      <a href="/private-events">Private Events</a>
+      <a href="/catering">Catering</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/about">About</a>
+      <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+    </nav>
   </header>
 
   <div class="hero-full">
@@ -58,7 +69,6 @@
   <section class="wrap">
     <div class="row-head">
       <div>
-        <div class="eyebrow" style="margin-bottom:10px;">The 5 C's</div>
         <h2>Explore Heartfelt Kitchen</h2>
       </div>
     </div>
@@ -66,7 +76,7 @@
       <a class="cat-card" href="/menu"><div class="cat-photo"></div><h3>Custom Cakes</h3></a>
       <a class="cat-card" href="/menu"><div class="cat-photo"></div><h3>Cupcakes</h3></a>
       <a class="cat-card" href="/menu"><div class="cat-photo"></div><h3>Cookies</h3></a>
-      <a class="cat-card" href="/classes"><div class="cat-photo"></div><h3>Classes</h3></a>
+      <a class="cat-card" href="/calendar"><div class="cat-photo"></div><h3>Classes</h3></a>
       <a class="cat-card" href="/catering"><div class="cat-photo"></div><h3>Catering</h3></a>
     </div>
   </section>
@@ -74,40 +84,46 @@
   <section class="wrap" style="padding-top:0;">
     <div class="row-head">
       <div>
-        <div class="eyebrow" style="margin-bottom:10px;">Collections</div>
-        <h2>Find your fit</h2>
+        <div class="eyebrow" style="margin-bottom:10px;">{{home_month_eyebrow}}</div>
+        <h2>{{home_month_title}}</h2>
       </div>
-      <a href="/menu">View full menu</a>
+      <a href="/calendar">Full calendar</a>
     </div>
-    <div class="tier-grid">
-      <div class="tier-card">
-        <div class="tier-photo"></div>
-        <div class="tier-body">
-          <span class="eyebrow">Everyday</span>
-          <h3>Cupcakes &amp; Cookies</h3>
-          <p class="from-price">Cupcakes <b>$3 each</b> · Cookies <b>$2 each</b></p>
-          <p class="desc">Grab-and-go treats for everyday orders and pickup.</p>
-          <a href="/contact" class="pill pill-outline" style="width:100%;justify-content:center;">Submit an Inquiry</a>
+    <div class="month-grid">
+      <div class="month-card">
+        <div class="month-photo"></div>
+        <div class="month-body">
+          <span class="eyebrow">{{home_month_1_date}}</span>
+          <h3>{{home_month_1_title}}</h3>
+          <div class="desc">{{RAW_HOME_MONTH_1_TEXT}}</div>
+          <a href="/calendar" class="pill pill-outline">See the Calendar</a>
         </div>
       </div>
-      <div class="tier-card">
-        <div class="tier-photo"></div>
-        <div class="tier-body">
-          <span class="eyebrow">Celebration</span>
-          <h3>Custom Cakes</h3>
-          <p class="from-price">6-inch from <b>$65</b> · 8-inch from <b>$85</b></p>
-          <p class="desc">Birthdays, showers, and everyday celebrations, designed around your occasion.</p>
-          <a href="/contact" class="pill pill-outline" style="width:100%;justify-content:center;">Submit an Inquiry</a>
+      <div class="month-card">
+        <div class="month-photo"></div>
+        <div class="month-body">
+          <span class="eyebrow">{{home_month_2_date}}</span>
+          <h3>{{home_month_2_title}}</h3>
+          <div class="desc">{{RAW_HOME_MONTH_2_TEXT}}</div>
+          <a href="/calendar" class="pill pill-outline">See the Calendar</a>
         </div>
       </div>
-      <div class="tier-card">
-        <div class="tier-photo"><span>[Photo pending: sculptural wedding cake]</span></div>
-        <div class="tier-body">
-          <span class="eyebrow">Signature</span>
-          <h3>Weddings &amp; Events</h3>
-          <p class="from-price">Custom quote, inquiry required</p>
-          <p class="desc">Wedding cakes and full catering, built around your event.</p>
-          <a href="/contact" class="pill pill-outline" style="width:100%;justify-content:center;">Submit an Inquiry</a>
+      <div class="month-card">
+        <div class="month-photo"></div>
+        <div class="month-body">
+          <span class="eyebrow">{{home_month_3_date}}</span>
+          <h3>{{home_month_3_title}}</h3>
+          <div class="desc">{{RAW_HOME_MONTH_3_TEXT}}</div>
+          <a href="/calendar" class="pill pill-outline">See the Calendar</a>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-photo"></div>
+        <div class="month-body">
+          <span class="eyebrow">{{home_month_4_date}}</span>
+          <h3>{{home_month_4_title}}</h3>
+          <div class="desc">{{RAW_HOME_MONTH_4_TEXT}}</div>
+          <a href="/calendar" class="pill pill-outline">See the Calendar</a>
         </div>
       </div>
     </div>
@@ -141,14 +157,14 @@
         <div class="eyebrow" style="margin-bottom:10px;">Classes</div>
         <h2>Classes at Heartfelt Kitchen</h2>
       </div>
-      <a href="/classes">Full class calendar</a>
+      <a href="/calendar">Full calendar</a>
     </div>
     <div class="classes-row">
       <div class="class-card"><div class="d">Baking</div><h3>Foundations of pastry</h3><p>Hands-on, in the Canton kitchen</p></div>
       <div class="class-card"><div class="d">Bread</div><h3>Sourdough &amp; lamination</h3><p>Hands-on, in the Canton kitchen</p></div>
       <div class="class-card"><div class="d">Chocolate</div><h3>Chocolate work &amp; decorating</h3><p>Hands-on, in the Canton kitchen</p></div>
       <div class="class-card"><div class="d">Global</div><h3>Pasta &amp; sushi</h3><p>Hands-on, in the Canton kitchen</p></div>
-      <div class="class-card"><div class="d">See all</div><h3>Full class calendar</h3><p><a href="/classes">View schedule</a></p></div>
+      <div class="class-card"><div class="d">See all</div><h3>Full calendar</h3><p><a href="/calendar">View schedule</a></p></div>
     </div>
   </section>
 
@@ -231,5 +247,6 @@
     });
   </script>
 
+  <script src="/js/nav.js"></script>
 </body>
 </html>

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Events | Heartfelt Kitchen &amp; Co.</title>
+<title>Private Events | Heartfelt Kitchen &amp; Co.</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Custom cakes and dessert spreads for weddings, birthdays, bridal showers, and private events, made from scratch by Becca Horton in Canton, PA.">
+<meta name="description" content="Book a private pizza, pasta, sushi, cookie, or cake decorating class for your group with Becca Horton at Heartfelt Kitchen &amp; Co. in Canton, PA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
@@ -12,21 +12,23 @@
   {{RAW_EVENTS_PHOTOS_CSS}}
 </style>
 <style>
-  .event-types-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
-  .event-type-card{border:1px solid var(--line);}
-  .event-type-photo{
+  .private-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .private-card{border:1px solid var(--line);display:flex;flex-direction:column;}
+  .private-photo{
     aspect-ratio:3/2;
     background:repeating-linear-gradient(100deg,#5a3f2c,#5a3f2c 26px,#4a3123 26px,#4a3123 52px);
-    display:flex;align-items:flex-end;padding:18px;
   }
-  .event-type-photo span{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--cream);background:rgba(58,38,24,0.6);padding:4px 9px;}
-  .event-type-body{padding:32px;}
-  .event-type-body .eyebrow{margin-bottom:10px;display:block;}
-  .event-type-body h3{font-size:20px;text-transform:uppercase;margin-bottom:10px;}
-  .event-type-body p{font-size:14.5px;color:#5a4433;line-height:1.65;}
-  .event-type-link{display:inline-block;margin-top:18px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cocoa);border-bottom:1px solid var(--cocoa);padding-bottom:2px;}
-  .event-type-link:hover{color:#2a1a11;border-color:var(--tan);}
+  .private-body{padding:28px;display:flex;flex-direction:column;flex:1;}
+  .private-body .eyebrow{margin-bottom:8px;display:block;}
+  .private-body h3{font-size:18px;text-transform:uppercase;margin-bottom:10px;}
+  .private-body p{font-size:14.5px;color:#5a4433;line-height:1.65;}
+  .private-body p + p{margin-top:10px;}
+  .private-body .pill{margin-top:auto;align-self:flex-start;}
+  .private-text{margin-bottom:22px;}
+  .private-subhead{font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);font-weight:700;margin:0 0 18px;}
+  .private-subhead.second{margin-top:44px;}
 
+  .addons-intro{max-width:560px;margin:-24px 0 32px;font-size:15px;color:#6b5c4c;}
   .make-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);}
   .make-item{padding:30px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
   .make-item h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;}
@@ -57,7 +59,7 @@
   .process-step p{font-size:14px;color:#6b5c4c;}
 
   @media (max-width:900px){
-    .event-types-grid{grid-template-columns:1fr;}
+    .private-grid{grid-template-columns:repeat(2,1fr);}
     .process-steps{grid-template-columns:1fr;}
     .make-grid{grid-template-columns:repeat(2,1fr);}
     .know-grid{grid-template-columns:1fr;gap:32px;}
@@ -65,7 +67,8 @@
   }
   @media (max-width:600px){
     .make-grid{grid-template-columns:1fr;}
-    .event-type-body,.more-card{padding:26px 22px;}
+    .private-grid{grid-template-columns:1fr;}
+    .private-body,.more-card{padding:26px 22px;}
   }
 </style>
 </head>
@@ -78,24 +81,35 @@
       <img src="/images/logo-dark.png" alt="Heartfelt Kitchen & Co. logo">
       <div class="wordmark">Heartfelt Kitchen &amp; Co.</div>
     </a>
-    <nav>
+    <nav aria-label="Main">
       <ul>
         <li><a href="/menu">Menu</a></li>
-        <li><a href="/events" class="active">Events</a></li>
+        <li><a href="/private-events" class="active" aria-current="page">Private Events</a></li>
         <li><a href="/catering">Catering</a></li>
-        <li><a href="/classes">Classes</a></li>
+        <li><a href="/calendar">Calendar</a></li>
         <li><a href="/about">About</a></li>
       </ul>
     </nav>
     <div class="header-right">
       <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+      <a href="/menu">Menu</a>
+      <a href="/private-events" class="active" aria-current="page">Private Events</a>
+      <a href="/catering">Catering</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/about">About</a>
+      <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+    </nav>
   </header>
 
   <section class="page-hero">
     <div class="wrap">
-      <div class="eyebrow" style="margin-bottom:12px;">Weddings · Birthdays · Bridal Showers · Private Events</div>
-      <h1>Events</h1>
+      <div class="eyebrow" style="margin-bottom:12px;">Private Classes · Specialty Events</div>
+      <h1>Private Events</h1>
       {{RAW_EVENTS_HERO_TEXT}}
     </div>
   </section>
@@ -103,87 +117,89 @@
   <section class="wrap">
     <div class="row-head">
       <div>
-        <div class="eyebrow" style="margin-bottom:10px;">What We Do</div>
-        <h2>Find your occasion</h2>
+        <div class="eyebrow" style="margin-bottom:10px;">Private Classes</div>
+        <h2>Pick your class</h2>
       </div>
+      <a href="/calendar">Public class calendar</a>
     </div>
-    <div class="event-types-grid">
-
-      <div class="event-type-card">
-        <div class="event-type-photo" role="img" aria-label="Custom buttercream cake"></div>
-        <div class="event-type-body">
-          <span class="eyebrow">Weddings</span>
-          <h3>Wedding Cakes</h3>
-          {{RAW_EVENTS_WEDDING_DESC}}
-          <a href="/contact?type=wedding" class="event-type-link">Inquire about a wedding cake</a>
+    <div class="private-grid">
+      <div class="private-card">
+        <div class="private-photo" role="img" aria-label="{{events_tile_1_title}}"></div>
+        <div class="private-body">
+          <span class="eyebrow">Savory</span>
+          <h3>{{events_tile_1_title}}</h3>
+          <div class="private-text">{{RAW_EVENTS_TILE_1_TEXT}}</div>
+          <a href="/contact?type=class&amp;interest={{events_tile_1_title_url}}" class="pill pill-outline">Inquire</a>
         </div>
       </div>
-
-      <div class="event-type-card">
-        <div class="event-type-photo" role="img" aria-label="Custom celebration cake"></div>
-        <div class="event-type-body">
+      <div class="private-card">
+        <div class="private-photo" role="img" aria-label="{{events_tile_2_title}}"></div>
+        <div class="private-body">
+          <span class="eyebrow">Savory</span>
+          <h3>{{events_tile_2_title}}</h3>
+          <div class="private-text">{{RAW_EVENTS_TILE_2_TEXT}}</div>
+          <a href="/contact?type=class&amp;interest={{events_tile_2_title_url}}" class="pill pill-outline">Inquire</a>
+        </div>
+      </div>
+      <div class="private-card">
+        <div class="private-photo" role="img" aria-label="{{events_tile_3_title}}"></div>
+        <div class="private-body">
+          <span class="eyebrow">Savory</span>
+          <h3>{{events_tile_3_title}}</h3>
+          <div class="private-text">{{RAW_EVENTS_TILE_3_TEXT}}</div>
+          <a href="/contact?type=class&amp;interest={{events_tile_3_title_url}}" class="pill pill-outline">Inquire</a>
+        </div>
+      </div>
+      <div class="private-card">
+        <div class="private-photo" role="img" aria-label="{{events_tile_4_title}}"></div>
+        <div class="private-body">
+          <span class="eyebrow">Sweet</span>
+          <h3>{{events_tile_4_title}}</h3>
+          <div class="private-text">{{RAW_EVENTS_TILE_4_TEXT}}</div>
+          <a href="/contact?type=class&amp;interest={{events_tile_4_title_url}}" class="pill pill-outline">Inquire</a>
+        </div>
+      </div>
+      <div class="private-card">
+        <div class="private-photo" role="img" aria-label="{{events_tile_5_title}}"></div>
+        <div class="private-body">
+          <span class="eyebrow">Sweet</span>
+          <h3>{{events_tile_5_title}}</h3>
+          <div class="private-text">{{RAW_EVENTS_TILE_5_TEXT}}</div>
+          <a href="/contact?type=class&amp;interest={{events_tile_5_title_url}}" class="pill pill-outline">Inquire</a>
+        </div>
+      </div>
+      <div class="private-card">
+        <div class="private-photo" role="img" aria-label="{{events_tile_6_title}}"></div>
+        <div class="private-body">
           <span class="eyebrow">Celebrations</span>
-          <h3>Birthdays &amp; Milestones</h3>
-          {{RAW_EVENTS_BIRTHDAY_DESC}}
-          <a href="/contact?type=custom_cake" class="event-type-link">Inquire about a celebration cake</a>
+          <h3>{{events_tile_6_title}}</h3>
+          <div class="private-text">{{RAW_EVENTS_TILE_6_TEXT}}</div>
+          <a href="/contact?type=catering&amp;interest={{events_tile_6_title_url}}" class="pill pill-outline">Inquire</a>
         </div>
       </div>
-
-      <div class="event-type-card">
-        <div class="event-type-photo" role="img" aria-label="Cupcakes and cookies for a dessert table"></div>
-        <div class="event-type-body">
-          <span class="eyebrow">Gatherings</span>
-          <h3>Bridal &amp; Baby Showers</h3>
-          {{RAW_EVENTS_SHOWER_DESC}}
-          <a href="/contact?type=catering" class="event-type-link">Inquire about a dessert table</a>
-        </div>
-      </div>
-
-      <div class="event-type-card">
-        <div class="event-type-photo" role="img" aria-label="Event food spread"></div>
-        <div class="event-type-body">
-          <span class="eyebrow">Private Chef</span>
-          <h3>Private &amp; Special Events</h3>
-          {{RAW_EVENTS_PRIVATE_DESC}}
-          <a href="/contact?type=catering" class="event-type-link">Inquire about a private event</a>
-        </div>
-      </div>
-
     </div>
   </section>
 
   <section class="wrap" style="padding-top:0;">
     <div class="row-head">
       <div>
-        <div class="eyebrow" style="margin-bottom:10px;">For Your Event</div>
-        <h2>What we make</h2>
+        <div class="eyebrow" style="margin-bottom:10px;">Make It Your Own</div>
+        <h2>Add-ons</h2>
       </div>
-      <a href="/menu">Everyday sizes &amp; pricing</a>
     </div>
+    <div class="addons-intro">{{RAW_EVENTS_ADDONS_INTRO}}</div>
     <div class="make-grid">
       <div class="make-item">
-        <h3>{{events_make_1_title}}</h3>
-        {{RAW_EVENTS_MAKE_1_TEXT}}
+        <h3>{{events_addon_1_title}}</h3>
+        {{RAW_EVENTS_ADDON_1_TEXT}}
       </div>
       <div class="make-item">
-        <h3>{{events_make_2_title}}</h3>
-        {{RAW_EVENTS_MAKE_2_TEXT}}
+        <h3>{{events_addon_2_title}}</h3>
+        {{RAW_EVENTS_ADDON_2_TEXT}}
       </div>
       <div class="make-item">
-        <h3>{{events_make_3_title}}</h3>
-        {{RAW_EVENTS_MAKE_3_TEXT}}
-      </div>
-      <div class="make-item">
-        <h3>{{events_make_4_title}}</h3>
-        {{RAW_EVENTS_MAKE_4_TEXT}}
-      </div>
-      <div class="make-item">
-        <h3>{{events_make_5_title}}</h3>
-        {{RAW_EVENTS_MAKE_5_TEXT}}
-      </div>
-      <div class="make-item">
-        <h3>{{events_make_6_title}}</h3>
-        {{RAW_EVENTS_MAKE_6_TEXT}}
+        <h3>{{events_addon_3_title}}</h3>
+        {{RAW_EVENTS_ADDON_3_TEXT}}
       </div>
     </div>
   </section>
@@ -247,16 +263,16 @@
     <div class="wrap">
       <div class="row-head">
         <div>
-          <div class="eyebrow" style="margin-bottom:10px;">More Ways to Celebrate</div>
-          <h2>Beyond the cake</h2>
+          <div class="eyebrow" style="margin-bottom:10px;">More from the Kitchen</div>
+          <h2>Not a private event?</h2>
         </div>
       </div>
       <div class="more-grid">
         <div class="more-card">
-          <span class="eyebrow">Classes</span>
+          <span class="eyebrow">Calendar</span>
           <h3>{{events_more_1_title}}</h3>
           <div class="more-text">{{RAW_EVENTS_MORE_1_TEXT}}</div>
-          <a href="/classes" class="pill pill-outline">See Classes</a>
+          <a href="/calendar" class="pill pill-outline">See the Calendar</a>
         </div>
         <div class="more-card">
           <span class="eyebrow">Catering</span>
@@ -272,7 +288,7 @@
     <div>
       <h2>{{events_banner_title}}</h2>
       {{RAW_EVENTS_BANNER_TEXT}}
-      <a href="/contact" class="pill" style="background:var(--tan);color:var(--cocoa);margin-top:24px;display:inline-flex;">Start an Event Inquiry</a>
+      <a href="/contact?type=class" class="pill" style="background:var(--tan);color:var(--cocoa);margin-top:24px;display:inline-flex;">Start an Inquiry</a>
     </div>
   </div>
 
@@ -297,5 +313,6 @@
     </div>
   </footer>
 
+  <script src="/js/nav.js"></script>
 </body>
 </html>

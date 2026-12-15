@@ -17,7 +17,7 @@
         <button class="nav-item active" data-view="menu-items">Menu Items</button>
         <button class="nav-item" data-view="site-content">Site Content</button>
         <button class="nav-item" data-view="homepage-photos">Site Photos</button>
-        <button class="nav-item" data-view="classes">Classes</button>
+        <button class="nav-item" data-view="classes">Calendar</button>
         <button class="nav-item" data-view="inquiries">Inquiries</button>
       </nav>
       <form method="POST" action="/admin/logout" class="sidebar-logout">
@@ -58,34 +58,68 @@
             <label class="full"><span>Instagram URL</span><input type="text" data-key="instagram_url"></label>
           </div>
 
-          <h2 class="form-section-label">Events Page</h2>
+          <h2 class="form-section-label">Homepage: This Month</h2>
+          <p class="form-section-hint">The four tiles under the homepage photos. Each tile's button goes to the Calendar, where the dates and checkout links live. Upload each tile's photo in Site Photos.</p>
+          <div class="form-grid">
+            <label class="full"><span>Small label above the heading</span><input type="text" data-key="home_month_eyebrow"></label>
+            <label class="full"><span>Heading</span><input type="text" data-key="home_month_title"></label>
+          </div>
+          <h3 class="form-subhead">Tile 1</h3>
+          <div class="form-grid">
+            <label class="full"><span>Class or event name</span><input type="text" data-key="home_month_1_title"></label>
+            <label class="full"><span>Date line (e.g. Sunday, December 6)</span><input type="text" data-key="home_month_1_date"></label>
+            <label class="full"><span>Short description</span><textarea data-key="home_month_1_text"></textarea></label>
+          </div>
+          <h3 class="form-subhead">Tile 2</h3>
+          <div class="form-grid">
+            <label class="full"><span>Class or event name</span><input type="text" data-key="home_month_2_title"></label>
+            <label class="full"><span>Date line (e.g. Sunday, December 6)</span><input type="text" data-key="home_month_2_date"></label>
+            <label class="full"><span>Short description</span><textarea data-key="home_month_2_text"></textarea></label>
+          </div>
+          <h3 class="form-subhead">Tile 3</h3>
+          <div class="form-grid">
+            <label class="full"><span>Class or event name</span><input type="text" data-key="home_month_3_title"></label>
+            <label class="full"><span>Date line (e.g. Sunday, December 6)</span><input type="text" data-key="home_month_3_date"></label>
+            <label class="full"><span>Short description</span><textarea data-key="home_month_3_text"></textarea></label>
+          </div>
+          <h3 class="form-subhead">Tile 4</h3>
+          <div class="form-grid">
+            <label class="full"><span>Class or event name</span><input type="text" data-key="home_month_4_title"></label>
+            <label class="full"><span>Date line (e.g. Sunday, December 6)</span><input type="text" data-key="home_month_4_date"></label>
+            <label class="full"><span>Short description</span><textarea data-key="home_month_4_text"></textarea></label>
+          </div>
+
+          <h2 class="form-section-label">Private Events Page</h2>
           <p class="form-section-hint">Separate paragraphs with a blank line. Wrap words in **double asterisks** to bold them.</p>
           <div class="form-grid">
-            <label class="full"><span>Hero intro (under the "Events" headline)</span><textarea data-key="events_hero_text"></textarea></label>
+            <label class="full"><span>Hero intro (under the "Private Events" headline)</span><textarea data-key="events_hero_text"></textarea></label>
           </div>
 
-          <h3 class="form-subhead">Find Your Occasion</h3>
+          <h3 class="form-subhead">Pick Your Class (6 tiles, every button opens the inquiry form)</h3>
           <div class="form-grid">
-            <label class="full"><span>Wedding Cakes — card description</span><textarea data-key="events_wedding_desc"></textarea></label>
-            <label class="full"><span>Birthdays &amp; Milestones — card description</span><textarea data-key="events_birthday_desc"></textarea></label>
-            <label class="full"><span>Bridal &amp; Baby Showers — card description</span><textarea data-key="events_shower_desc"></textarea></label>
-            <label class="full"><span>Private &amp; Special Events — card description</span><textarea data-key="events_private_desc"></textarea></label>
+            <label class="full"><span>Tile 1: class name</span><input type="text" data-key="events_tile_1_title"></label>
+            <label class="full"><span>Tile 1: description</span><textarea data-key="events_tile_1_text"></textarea></label>
+            <label class="full"><span>Tile 2: class name</span><input type="text" data-key="events_tile_2_title"></label>
+            <label class="full"><span>Tile 2: description</span><textarea data-key="events_tile_2_text"></textarea></label>
+            <label class="full"><span>Tile 3: class name</span><input type="text" data-key="events_tile_3_title"></label>
+            <label class="full"><span>Tile 3: description</span><textarea data-key="events_tile_3_text"></textarea></label>
+            <label class="full"><span>Tile 4: class name</span><input type="text" data-key="events_tile_4_title"></label>
+            <label class="full"><span>Tile 4: description</span><textarea data-key="events_tile_4_text"></textarea></label>
+            <label class="full"><span>Tile 5: class name</span><input type="text" data-key="events_tile_5_title"></label>
+            <label class="full"><span>Tile 5: description</span><textarea data-key="events_tile_5_text"></textarea></label>
+            <label class="full"><span>Tile 6: class name</span><input type="text" data-key="events_tile_6_title"></label>
+            <label class="full"><span>Tile 6: description</span><textarea data-key="events_tile_6_text"></textarea></label>
           </div>
 
-          <h3 class="form-subhead">What We Make</h3>
+          <h3 class="form-subhead">Add-ons</h3>
           <div class="form-grid">
-            <label class="full"><span>Item 1 — heading</span><input type="text" data-key="events_make_1_title"></label>
-            <label class="full"><span>Item 1 — description</span><textarea data-key="events_make_1_text"></textarea></label>
-            <label class="full"><span>Item 2 — heading</span><input type="text" data-key="events_make_2_title"></label>
-            <label class="full"><span>Item 2 — description</span><textarea data-key="events_make_2_text"></textarea></label>
-            <label class="full"><span>Item 3 — heading</span><input type="text" data-key="events_make_3_title"></label>
-            <label class="full"><span>Item 3 — description</span><textarea data-key="events_make_3_text"></textarea></label>
-            <label class="full"><span>Item 4 — heading</span><input type="text" data-key="events_make_4_title"></label>
-            <label class="full"><span>Item 4 — description</span><textarea data-key="events_make_4_text"></textarea></label>
-            <label class="full"><span>Item 5 — heading</span><input type="text" data-key="events_make_5_title"></label>
-            <label class="full"><span>Item 5 — description</span><textarea data-key="events_make_5_text"></textarea></label>
-            <label class="full"><span>Item 6 — heading</span><input type="text" data-key="events_make_6_title"></label>
-            <label class="full"><span>Item 6 — description</span><textarea data-key="events_make_6_text"></textarea></label>
+            <label class="full"><span>Intro (under the Add-ons heading)</span><textarea data-key="events_addons_intro"></textarea></label>
+            <label class="full"><span>Add-on 1: name</span><input type="text" data-key="events_addon_1_title"></label>
+            <label class="full"><span>Add-on 1: description</span><textarea data-key="events_addon_1_text"></textarea></label>
+            <label class="full"><span>Add-on 2: name</span><input type="text" data-key="events_addon_2_title"></label>
+            <label class="full"><span>Add-on 2: description</span><textarea data-key="events_addon_2_text"></textarea></label>
+            <label class="full"><span>Add-on 3: name</span><input type="text" data-key="events_addon_3_title"></label>
+            <label class="full"><span>Add-on 3: description</span><textarea data-key="events_addon_3_text"></textarea></label>
           </div>
 
           <h3 class="form-subhead">How Booking Works</h3>
@@ -111,10 +145,10 @@
             <label class="full"><span>Block 4 — text</span><textarea data-key="events_know_4_text"></textarea></label>
           </div>
 
-          <h3 class="form-subhead">Beyond the Cake</h3>
+          <h3 class="form-subhead">Not a Private Event? (bottom cards)</h3>
           <div class="form-grid">
-            <label class="full"><span>Classes card — heading</span><input type="text" data-key="events_more_1_title"></label>
-            <label class="full"><span>Classes card — text</span><textarea data-key="events_more_1_text"></textarea></label>
+            <label class="full"><span>Calendar card — heading</span><input type="text" data-key="events_more_1_title"></label>
+            <label class="full"><span>Calendar card — text</span><textarea data-key="events_more_1_text"></textarea></label>
             <label class="full"><span>Catering card — heading</span><input type="text" data-key="events_more_2_title"></label>
             <label class="full"><span>Catering card — text</span><textarea data-key="events_more_2_text"></textarea></label>
           </div>
@@ -152,7 +186,7 @@
         <div class="view-head">
           <div>
             <h1>Site Photos</h1>
-            <p>Photos from across the site, grouped by where each one shows up -- homepage hero and strip, category cards, pricing tiers, garden shots, the 4 event-type cards on the Events page, and Becca's portrait on the About page.</p>
+            <p>Photos from across the site, grouped by where each one shows up -- homepage hero and strip, category cards, the This Month tiles, garden shots, the 6 class tiles on the Private Events page, and Becca's portrait on the About page.</p>
           </div>
         </div>
         <div id="homepage-photos-list"></div>
@@ -162,8 +196,8 @@
       <section id="view-classes" class="admin-view" hidden>
         <div class="view-head">
           <div>
-            <h1>Classes</h1>
-            <p>The real calendar visitors see on the Classes page, plus reusable presets so scheduling a class you already run doesn't mean retyping everything.</p>
+            <h1>Calendar</h1>
+            <p>The real calendar visitors see on the Calendar page, plus reusable presets so scheduling a class you already run doesn't mean retyping everything.</p>
           </div>
         </div>
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Classes | Heartfelt Kitchen &amp; Co.</title>
+<title>Calendar | Heartfelt Kitchen &amp; Co.</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,31 +68,42 @@
       <img src="/images/logo-dark.png" alt="Heartfelt Kitchen & Co. logo">
       <div class="wordmark">Heartfelt Kitchen &amp; Co.</div>
     </a>
-    <nav>
+    <nav aria-label="Main">
       <ul>
         <li><a href="/menu">Menu</a></li>
-        <li><a href="/events">Events</a></li>
+        <li><a href="/private-events">Private Events</a></li>
         <li><a href="/catering">Catering</a></li>
-        <li><a href="/classes" class="active">Classes</a></li>
+        <li><a href="/calendar" class="active" aria-current="page">Calendar</a></li>
         <li><a href="/about">About</a></li>
       </ul>
     </nav>
     <div class="header-right">
       <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+      <a href="/menu">Menu</a>
+      <a href="/private-events">Private Events</a>
+      <a href="/catering">Catering</a>
+      <a href="/calendar" class="active" aria-current="page">Calendar</a>
+      <a href="/about">About</a>
+      <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+    </nav>
   </header>
 
   <section class="page-hero">
     <div class="wrap">
-      <div class="eyebrow" style="margin-bottom:12px;">Hands-on, in the Canton kitchen</div>
-      <h1>Classes at Heartfelt Kitchen</h1>
-      <p>Becca teaches culinary programs at the college level, and brings that same hands-on approach to classes here at Heartfelt Kitchen. Browse upcoming dates on the calendar below.</p>
+      <div class="eyebrow" style="margin-bottom:12px;">Classes · Events · Bakery Hours</div>
+      <h1>Calendar</h1>
+      <p>Public classes, events, open days, and closures at the bakery, all in one place.</p>
     </div>
   </section>
 
   <section class="wrap">
     <div class="menu-note">
-      <p>Click any class below for details and pricing. Don't see a date that works, or want a private class? <a href="/contact" style="text-decoration:underline;">Submit an inquiry</a> and Becca will follow up.</p>
+      <p>Click any class or event for details, pricing, and tickets. Want a class just for your group? See <a href="/private-events" style="text-decoration:underline;">Private Events</a> and submit an inquiry.</p>
     </div>
 
     <div class="cal-nav">
@@ -101,7 +112,7 @@
       <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">&rarr;</button>
     </div>
     <div class="cal-grid" id="class-calendar"></div>
-    <p id="cal-empty-note" class="cal-empty-note" hidden>No classes scheduled this month yet. Check back soon, or submit an inquiry for a private class.</p>
+    <p id="cal-empty-note" class="cal-empty-note" hidden>Nothing is on the calendar for this month yet. Check back soon, or see Private Events to book a class for your group.</p>
   </section>
 
   <!-- Class detail modal -->
@@ -337,5 +348,6 @@
       })();
   </script>
 
+  <script src="/js/nav.js"></script>
 </body>
 </html>

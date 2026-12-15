@@ -11,7 +11,7 @@ const buildAdminRouter = require("./admin");
 const { renderTemplate, getSiteContent, getMenuItems, menuItemCardHtml, textBlockToHtml, getHomepagePhotosCss } = require("./lib/render");
 const { sendInquiryToFlodesk, addNewsletterSubscriber } = require("./lib/flodesk");
 const { sendInquiryNotification } = require("./lib/email");
-const { ABOUT_DEFAULTS, EVENTS_DEFAULTS, POLICY_DEFAULTS } = require("./lib/content-defaults");
+const { HOME_DEFAULTS, ABOUT_DEFAULTS, EVENTS_DEFAULTS, POLICY_DEFAULTS } = require("./lib/content-defaults");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,6 +37,12 @@ app.use((req, res, next) => {
   next();
 });
 
+// Renamed pages (Nov 30 call with Becca): Events is now Private Events and
+// Classes is now Calendar. Old links (Google, Facebook, Linktree, emails)
+// keep working by redirecting permanently to the new address.
+app.get("/events", (req, res) => res.redirect(301, "/private-events"));
+app.get("/classes", (req, res) => res.redirect(301, "/calendar"));
+
 // Dynamic public pages: these read live hours/contact/address (and, for
 // /menu, the actual menu items) from the database and inject them into
 // the static HTML templates. Falls back to sensible defaults if the
@@ -45,19 +51,23 @@ const dynamicPages = {
   "/": "index.html",
   "/about": "about.html",
   "/contact": "contact.html",
-  "/events": "events.html",
+  "/private-events": "private-events.html",
   "/catering": "catering.html",
-  "/classes": "classes.html",
+  "/calendar": "calendar.html",
   "/policies": "policies.html",
 };
 
-// Every events_* field: "_title" keys become escaped plain text ({{key}}),
-// the rest become formatted text blocks ({{RAW_KEY_IN_CAPS}}).
-function eventsTextExtras(content) {
+// Every field in a defaults object: "_title"/"_date"/"_eyebrow" keys become
+// escaped plain text ({{key}}), the rest become formatted text blocks
+// ({{RAW_KEY_IN_CAPS}}).
+function textExtras(content, defaults) {
   const extras = {};
-  for (const [key, fallback] of Object.entries(EVENTS_DEFAULTS)) {
-    if (key.endsWith("_title")) {
+  for (const [key, fallback] of Object.entries(defaults)) {
+    if (/_(title|date|eyebrow)$/.test(key)) {
       extras[key] = content[key] || fallback;
+      // URL-safe copy for links such as /contact?interest=... (an "&" in a
+      // title like "Cake & Cupcake Decorating" would otherwise split the query).
+      extras[`${key}_url`] = encodeURIComponent(extras[key]);
     } else {
       extras[`RAW_${key.toUpperCase()}`] = textBlockToHtml(content[key], fallback);
     }
@@ -69,12 +79,15 @@ function eventsTextExtras(content) {
 // on top of the plain site_content fields every page already gets.
 async function buildPageExtras(route, content, pool) {
   if (route === "/") {
-    return { RAW_HOMEPAGE_PHOTOS_CSS: await getHomepagePhotosCss(pool, "/") };
-  }
-  if (route === "/events") {
     return {
-      RAW_EVENTS_PHOTOS_CSS: await getHomepagePhotosCss(pool, "/events"),
-      ...eventsTextExtras(content),
+      RAW_HOMEPAGE_PHOTOS_CSS: await getHomepagePhotosCss(pool, "/"),
+      ...textExtras(content, HOME_DEFAULTS),
+    };
+  }
+  if (route === "/private-events") {
+    return {
+      RAW_EVENTS_PHOTOS_CSS: await getHomepagePhotosCss(pool, "/private-events"),
+      ...textExtras(content, EVENTS_DEFAULTS),
     };
   }
   if (route === "/about") {

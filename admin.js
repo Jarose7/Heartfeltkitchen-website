@@ -174,7 +174,7 @@ function buildAdminRouter(pool) {
     }
   });
 
-  // Public, unauthenticated: powers the real calendar on /classes. Returns
+  // Public, unauthenticated: powers the real calendar on /calendar. Returns
   // only active events, and only the fields a visitor should see (no
   // internal flags). `month` is a "YYYY-MM" string for the month currently
   // shown; the range is padded a week on each side so the calendar grid's

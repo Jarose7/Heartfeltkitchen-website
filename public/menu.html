@@ -17,18 +17,29 @@
       <img src="/images/logo-dark.png" alt="Heartfelt Kitchen & Co. logo">
       <div class="wordmark">Heartfelt Kitchen &amp; Co.</div>
     </a>
-    <nav>
+    <nav aria-label="Main">
       <ul>
-        <li><a href="/menu" class="active">Menu</a></li>
-        <li><a href="/events">Events</a></li>
+        <li><a href="/menu" class="active" aria-current="page">Menu</a></li>
+        <li><a href="/private-events">Private Events</a></li>
         <li><a href="/catering">Catering</a></li>
-        <li><a href="/classes">Classes</a></li>
+        <li><a href="/calendar">Calendar</a></li>
         <li><a href="/about">About</a></li>
       </ul>
     </nav>
     <div class="header-right">
       <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+      <a href="/menu" class="active" aria-current="page">Menu</a>
+      <a href="/private-events">Private Events</a>
+      <a href="/catering">Catering</a>
+      <a href="/calendar">Calendar</a>
+      <a href="/about">About</a>
+      <a href="/contact" class="pill pill-solid">Submit an Inquiry</a>
+    </nav>
   </header>
 
   <section class="page-hero">
@@ -96,5 +107,6 @@
     </div>
   </footer>
 
+  <script src="/js/nav.js"></script>
 </body>
 </html>
